@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>음식폐기물 위탁처리 견적요청</title>
+  <title>음식물류폐기물 위탁처리 견적요청</title>
   <style>
     :root {
       --bg: #f4f7f5;
@@ -13,7 +13,7 @@
       --primary: #0f766e;
       --primary-hover: #115e59;
       --store: #0369a1;
-      --admin: #cdccfa;
+      --admin: #f0f0f7;
       --accent: #d97706;
       --border: #dce5e0;
       --danger: #dc2626;
@@ -217,11 +217,12 @@
   <div id="statusBar"></div>
 
   <header>
-    <div class="header-top">
-      <h1>음식폐기물 위탁처리 견적요청</h1>
-      <div class="admin-actions">
+    <div class="admin-actions">
         <button id="adminToggleBtn" class="admin admin-compact" type="button" onclick="window.__wasteApp && window.__wasteApp.toggleAdmin()">관리자 로그인</button>
-      </div>
+    </div>
+    <div class="header-top" style="display: flex; flex-direction: column; align-items: flex-start; text-align: left;">
+       <h1 style="margin: 0; padding: 0;">음식물류폐기물 위탁처리</h1>
+       <p style="font-size: 15px; color: #666; margin: -10px 0 0 0; padding: 0;">*면적200㎡이상 음식점, 1일100인이상 급식소, 대형쇼핑몰은 의무신고대상입니다.(과태료 최대100만원)</p>
     </div>
     <div id="storeAuthBox" class="role-bar">
       <input id="storeLoginPhoneInput" type="tel" placeholder="견적요청 시 입력한 연락처" />
@@ -232,11 +233,11 @@
 
   <div class="layout">
     <section class="panel">
-      <h2>정보입력</h2>
+      <h2 style="text-align: center;">◐ 견적요청 ◑</h2>
       <div id="requestBox">
         <div class="field">
           <label for="storeName">사업장 이름</label>
-          <input id="storeName" type="text" placeholder="네이버 검색이름" />
+          <input id="storeName" type="text" placeholder="" />
         </div>
         <div class="grid-2">
           <div class="field">
@@ -250,11 +251,11 @@
         </div>
         <div class="grid-2">
           <div class="field">
-            <label for="areaSqm">면적 (㎡)</label>
+            <label for="areaSqm">면적(㎡)</label>
             <input id="areaSqm" type="text" />
           </div>
           <div class="field">
-            <label for="volumeKg">월 배출량 (리터)</label>
+            <label for="volumeKg">월 배출량(리터)</label>
             <input id="volumeKg" type="text" />
           </div>
         </div>
@@ -698,7 +699,7 @@
           var volumeKg = Number(String(document.getElementById("volumeKg").value).replace(/\D/g, ""));
           var note = document.getElementById("scheduleNote").value.trim();
 
-          if (!name || !dong || phone.length < 9 || !areaSqm || !volumeKg) {
+          if (!name || !dong || phone.length < 9 || !areaSqm) {
             notice.textContent = "사업장 이름, 위치, 연락처(9자리 이상), 면적, 월 배출량을 입력하세요.";
             return;
           }
