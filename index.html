@@ -441,7 +441,7 @@
       function buildReplyBox(item, isMine, canSee) {
         var rep = normalizeReply(item.reply);
         if (!rep) {
-          return el("div", "quote-box", "아직 관리자 답변이 등록되지 않았습니다.");
+          return el("div", "quote-box", "아직 답변이 등록되지 않았습니다.");
         }
         var cls = item.status === "confirmed" ? "quote-box confirmed" : "quote-box answered";
         var box = el("div", cls);
@@ -458,7 +458,7 @@
           }
         } else {
           var blindPrice = el("div", "quote-price blind-text", "***원 · *** · *** ");
-          var hint = el("span", "", "(등록자·관리자 로그인 후 확인)");
+          var hint = el("span", "", "(로그인 후 확인)");
           hint.style.fontSize = "0.8rem";
           hint.style.fontWeight = "600";
           blindPrice.appendChild(hint);
@@ -575,7 +575,7 @@
             var canSee = adminMode || isMine;
             var badgeText = item.status === "confirmed"
               ? "견적 확정"
-              : (item.status === "answered" ? "관리자 답변 완료" : "답변 대기");
+              : (item.status === "answered" ? "답변 완료" : "답변 대기");
             var badgeCls = "pill " + (item.status === "confirmed" ? "confirmed" : (item.status === "answered" ? "answered" : ""));
 
             var card = el("article", "card");
@@ -623,7 +623,7 @@
               card.appendChild(
                 canSee
                   ? el("div", "note-line", "참고사항: " + item.note)
-                  : el("div", "note-line blind-text", "참고사항: *** (등록자·관리자 로그인 후 확인)")
+                  : el("div", "note-line blind-text", "참고사항: *** (로그인 후 확인)")
               );
             }
 
